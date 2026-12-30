@@ -1,0 +1,17 @@
+[
+  {
+    "name": "TinyFish Student Program",
+    "url": "https://tinyfish.ai/students",
+    "tags": ["student", "program", "reward"]
+  },
+  {
+    "name": "TinyFish Ambassador Program",
+    "url": "https://tinyfish.ai/ambassadors",
+    "tags": ["ambassador", "referral", "program"]
+  },
+  {
+    "name": "TinyBounties public landing page",
+    "url": "https://tinybounties.com",
+    "tags": ["bounty", "builder", "reward"]
+  }
+]
