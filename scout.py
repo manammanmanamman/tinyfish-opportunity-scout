@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """TinyFish Opportunity Scout — local scanner and dashboard server."""
 from __future__ import annotations
-import csv, hashlib, json, re, threading
+import csv, hashlib, json, re
 from datetime import datetime, timezone
 from html import unescape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -20,10 +20,10 @@ def load(path,default):
     except (OSError,json.JSONDecodeError): return default
 def clean_html(raw):
     raw=re.sub(r"(?is)<!--.*?-->"," ",raw)
-    raw=re.sub(r"(?is)<(script|style|noscript|svg|head).*?>.*?</\\1>"," ",raw)
+    raw=re.sub(r"(?is)<(script|style|noscript|svg|head).*?>.*?</\1>"," ",raw)
     raw=re.sub(r"(?s)<[^>]+>"," ",raw)
     raw=unescape(raw)
-    return re.sub(r"\\s+"," ",raw).strip()
+    return re.sub(r"\s+"," ",raw).strip()
 def valid_url(url):
     p=urlparse(url); return p.scheme in ("http","https") and bool(p.netloc)
 def score(text,signals):
@@ -69,7 +69,7 @@ def report_text(results):
         if x.get("error"): lines.append(f"- Error: {x['error']}")
         if x.get("excerpt"): lines += ["",x["excerpt"]]
         lines.append("")
-    return "\\n".join(lines)
+    return "\n".join(lines)
 class Handler(BaseHTTPRequestHandler):
     def send_data(self,data,ctype="application/json; charset=utf-8",status=200):
         b=data.encode("utf-8") if isinstance(data,str) else data
@@ -92,7 +92,7 @@ class Handler(BaseHTTPRequestHandler):
         elif path=="/api/report.md": self.send_data(load_report(),"text/markdown; charset=utf-8")
         else: self.send_data("Not found",status=404)
     def log_message(self,fmt,*args): print("[Scout]",fmt%args)
-def load_report(): return REPORT.read_text(encoding="utf-8") if REPORT.exists() else "# No report yet\\nClick Scan sources in the dashboard."
+def load_report(): return REPORT.read_text(encoding="utf-8") if REPORT.exists() else "# No report yet\nClick Scan sources in the dashboard."
 if __name__=="__main__":
     print(f"Opportunity Scout running locally: http://127.0.0.1:{PORT}")
     print("Press Ctrl+C to stop. Scanning starts only when requested from the dashboard/API.")
