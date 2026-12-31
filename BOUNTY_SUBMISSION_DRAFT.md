@@ -3,13 +3,14 @@
 **Submission state:** Prepared draft only; not submitted to TinyBounties.  
 **Project status:** Public GitHub repository; local MVP demonstration.  
 **Repository:** https://github.com/manammanmanamman/tinyfish-opportunity-scout  
-**Latest known CI run:** https://github.com/manammanmanamman/tinyfish-opportunity-scout/actions/runs/52661721969
+**Latest known CI run:** https://github.com/manammanmanamman/tinyfish-opportunity-scout/actions/runs/52957397836
 
 ## Short description
 TinyFish Opportunity Scout is a bilingual (English/Persian RTL), mobile-friendly local dashboard and Python scanner that watches configured public opportunity pages, detects page changes, highlights keyword-based opportunity signals, and exports results for human review.
 
 ## What is included
 - Python scanner and localhost dashboard
+- Optional TinyFish TinyAgent API connector (`tinyfish_agent.py`), requiring user-provided local API key for live calls
 - Configurable public source list
 - URL validation, timeouts, HTTP error handling, HTML cleanup
 - SHA-256 change detection and preserved last successful snapshot
@@ -29,10 +30,12 @@ Then open http://127.0.0.1:8000 .
 On Android, use Termux with Python and the same commands. See README.md for detailed instructions.
 
 ## Verification
+
+A TinyFish Agent connector and mocked API tests have since been added. Latest successful connector/API documentation CI run: https://github.com/manammanmanamman/tinyfish-opportunity-scout/actions/runs/52957397836. This still does not prove a real API-key-backed TinyFish run. Current live browser inspection was blocked before start by the TinyFish wallet's negative balance.
 The repository's latest known GitHub Actions run completed successfully and passed the seven offline unit tests. This verifies the tested Python unit behavior only; it is not a live-site, Android-device, or bounty-acceptance test.
 
 ## Limitations and disclosure
-- Local MVP only; no TinyFish private-account/API integration or cloud monitoring.
+- Local MVP plus an optional API connector; live API execution remains unverified and cloud monitoring is not included.
 - No automated notifications or official bounty submission.
 - Page extraction can miss JavaScript-only content.
 - Signal scoring is heuristic and requires human review.
