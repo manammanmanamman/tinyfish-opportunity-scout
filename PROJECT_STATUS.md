@@ -1,9 +1,14 @@
 # Build and verification log
-- Date: 2026-12-30
-- Scope: completed local MVP demo package; no restart of the user's broader WorkTime project.
-- Deliverables: scanner, localhost dashboard, English/Persian RTL toggle, source configuration, change snapshots, heuristic keyword signals, JSON/Markdown/CSV outputs, API endpoints, tests, CI workflow, README, MIT license.
-- Automated tests: 7 offline unit tests run; report result captured separately in delivery.
-- ZIP integrity: verify before delivery.
-- Not done: TinyFish private-account integration, scheduled cloud Monitor, bounty-specific acceptance review, official submission, reward approval.
-- Risk: keyword scoring is heuristic and page extraction may miss JavaScript-only content; dashboard is local-only.
-- Next: if a live official bounty is posted, adapt this MVP to the exact bounty criteria and submit through the official channel after user review.
+
+## 2026-12-31 update
+
+- Repository remains public and independent from WorkTime Manager.
+- Existing local MVP preserved: scanner, bilingual RTL dashboard, configured public sources, snapshots, heuristic opportunity signals, CSV/JSON/Markdown output, and original unit tests.
+- Optional TinyFish TinyAgent connector added in `tinyfish_agent.py`; it uses the documented HTTPS synchronous endpoint and API-key header. The key is read from local environment only.
+- New mocked connector tests added; these do not call the live service or consume credits.
+- Integration and submission readiness docs added: `TINYFISH_AGENT_INTEGRATION.md` and `SUBMISSION_READINESS.md`.
+- README updated to clearly distinguish local tests from real live TinyFish execution.
+- Earlier CI run on commit `74a0d14d40c984204936aa1fb6fc10de1a17418d` passed. New runs triggered by the connector and docs commits are still pending at the time of this note; check Actions for the newest HEAD before claiming current CI green.
+- Live TinyFish Browser automation was attempted to inspect TinyBounties but did not start because wallet balance was -$0.744. No site was inspected by that run, and no credits were consumed by it.
+- Not verified: live TinyAgent API call, active/claimable bounty, eligibility, deadline, official submission, approval, reward.
+- Continue with full CI verification; then, after the user's wallet/API access is restored, run one non-submitting live TinyAgent task and capture its result. Check current official bounty rules and deadline before any submission.
