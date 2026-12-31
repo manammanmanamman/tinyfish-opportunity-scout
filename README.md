@@ -56,6 +56,10 @@ The first scan creates a baseline; later scans detect changes. `sources.json` in
 
 ## Project layout
 - `scout.py` — scanner + local HTTP server
+- `tinyfish_agent.py` — optional live TinyAgent API connector
+- `test_tinyfish_agent.py` — mocked API connector tests
+- `TINYFISH_AGENT_INTEGRATION.md` — API setup and key safety
+- `SUBMISSION_READINESS.md` — transparent official submission checklist
 - `dashboard.html` — responsive UI
 - `sources.json` — source URLs
 - `state.json` — last successful page hashes
@@ -64,12 +68,19 @@ The first scan creates a baseline; later scans detect changes. `sources.json` in
 - `test_scout.py` — offline unit tests
 - `.github/workflows/test.yml` — automated test workflow
 
+## Optional live TinyFish Agent
+
+The repository includes `tinyfish_agent.py`, an optional connector to the official TinyAgent synchronous automation API. It reads `TINYFISH_API_KEY` from the local environment and sends a URL plus a natural-language browser goal. It does not store or print the key. Live runs may incur wallet charges; mocked unit tests do not.
+
+See `TINYFISH_AGENT_INTEGRATION.md` for setup, safe key handling, a sample live task, and API documentation. A real run has not yet been confirmed because the connected TinyFish wallet currently has a negative balance. The connector is ready for user-key-backed execution, but this must not be described as a verified live integration until one succeeds.
+
 ## Limitations and responsible use
 - Basic extraction cannot reliably parse every JavaScript-rendered site.
 - Keyword scoring is a prioritization aid, not an AI verdict.
 - Respect website terms, rate limits, and access restrictions. Only scan public pages you are allowed to access.
 - Do not use it to bypass login or access private dashboards.
-- A monitor schedule, TinyFish API integration, notifications, and official bounty submission are future integration work requiring verified API/contract details and possible paid usage.
+- Scheduled cloud Monitor, notifications, automatic claim/submission, and official bounty submission are not implemented.
+- Verify a live bounty's eligibility and acceptance criteria in the signed-in TinyBounties account before submitting.
 
 ## Verification
 Run:
