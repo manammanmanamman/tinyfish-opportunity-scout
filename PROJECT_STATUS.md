@@ -6,7 +6,7 @@
 - Added `tinyfish_agent.py` for the official TinyAgent synchronous API.
 - Added `tinyfish_client.py` for TinySearch, TinyFetch, and TinyMonitor lifecycle endpoints.
 - Added `live_scout.py`, an end-to-end TinySearch → TinyFetch public opportunity discovery workflow. It fetches source pages for human review and does not submit or claim bounties.
-- Added mocked API and workflow tests. The successful CI run on commit `fe5d0a7ba03bd170681b492c648e47c164192172` ran all 23 tests and returned OK: https://github.com/manammanmanamman/tinyfish-opportunity-scout/actions/runs/53112152740
+- Added mocked API and workflow tests. The successful CI run on commit `d2202464a6931d369098e82ac4c173996ebbd926` ran all 23 tests and returned OK: https://github.com/manammanmanamman/tinyfish-opportunity-scout/actions/runs/53112209530
 - Updated README, API integration guide, and submission readiness checklist.
 - Current official TinyFish Student page says bounties are published monthly, the board is shared with the Ambassador program, submissions go through the TinyBounties dashboard, and LinkedIn and X posts are required. The current exact bounty brief remains behind sign-in.
 - The old 17 November 2026 date is historical and expired; it is not treated as a current submission deadline.
