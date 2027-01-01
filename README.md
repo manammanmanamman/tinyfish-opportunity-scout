@@ -57,7 +57,10 @@ The first scan creates a baseline; later scans detect changes. `sources.json` in
 ## Project layout
 - `scout.py` — scanner + local HTTP server
 - `tinyfish_agent.py` — optional live TinyAgent API connector
-- `test_tinyfish_agent.py` — mocked API connector tests
+- `tinyfish_client.py` — TinySearch, TinyFetch, and opt-in TinyMonitor REST client
+- `TINYFISH_API_INTEGRATION.md` — setup, cost boundaries, and API usage
+- `test_tinyfish_agent.py` — mocked TinyAgent API tests
+- `test_tinyfish_client.py` — mocked Search, Fetch, and Monitor API tests
 - `TINYFISH_AGENT_INTEGRATION.md` — API setup and key safety
 - `SUBMISSION_READINESS.md` — transparent official submission checklist
 - `dashboard.html` — responsive UI
@@ -72,7 +75,7 @@ The first scan creates a baseline; later scans detect changes. `sources.json` in
 
 The repository includes `tinyfish_agent.py`, an optional connector to the official TinyAgent synchronous automation API. It reads `TINYFISH_API_KEY` from the local environment and sends a URL plus a natural-language browser goal. It does not store or print the key. Live runs may incur wallet charges; mocked unit tests do not.
 
-See `TINYFISH_AGENT_INTEGRATION.md` for setup, safe key handling, a sample live task, and API documentation. A real run has not yet been confirmed because the connected TinyFish wallet currently has a negative balance. The connector is ready for user-key-backed execution, but this must not be described as a verified live integration until one succeeds.
+See `TINYFISH_API_INTEGRATION.md` for Search, Fetch, Agent, and Monitor setup, safe key handling, cost boundaries, and API documentation. `TINYFISH_AGENT_INTEGRATION.md` retains the focused Agent walkthrough. A real run has not yet been confirmed because the connected TinyFish wallet currently has a negative balance. The connector is ready for user-key-backed execution, but this must not be described as a verified live integration until one succeeds.
 
 ## Limitations and responsible use
 - Basic extraction cannot reliably parse every JavaScript-rendered site.
