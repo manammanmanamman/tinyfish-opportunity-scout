@@ -13,7 +13,7 @@ The repository contains a **local MVP** plus optional TinyFish REST adapters. A 
 - Opportunity keyword signal detection, confidence score (heuristic only), excerpt and source link.
 - Structured JSON and Markdown reports, plus CSV export.
 - Keeps previous snapshot on failed fetch.
-- Twenty-two automated unit tests (mocked API tests do not consume credits).
+- Twenty-three automated unit tests (mocked API tests do not consume credits).
 - GitHub Actions CI workflow for Python tests.
 - No account login, secret collection, automatic application submission, or payment.
 
