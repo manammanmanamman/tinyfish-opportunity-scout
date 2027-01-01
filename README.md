@@ -1,9 +1,9 @@
-# TinyFish Opportunity Scout — Complete Local MVP
+# TinyFish Opportunity Scout — Local MVP + TinyFish API adapters
 
 A runnable, bilingual (English/Persian) web dashboard and Python scanner that tracks public opportunity pages, detects changes, scores opportunity signals, and exports findings for human review.
 
 ## Honest scope
-This is a complete **local MVP demonstration**. It is not connected to TinyFish's private account or bounty submission system. It cannot certify that a bounty is open or that a user is eligible. No bounty has been submitted or approved. A live TinyFish bounty must be checked and its exact acceptance criteria followed before claiming this project qualifies.
+The repository contains a **local MVP** plus optional TinyFish REST adapters. A successful live TinyFish run has not yet been verified, and it is not connected to the private bounty submission system. It cannot certify that a bounty is open or that a user is eligible. No bounty has been submitted or approved. A live TinyFish bounty must be checked and its exact acceptance criteria followed before claiming this project qualifies.
 
 ## Features
 - Mobile-friendly dashboard in English/Persian with RTL toggle.
@@ -13,7 +13,7 @@ This is a complete **local MVP demonstration**. It is not connected to TinyFish'
 - Opportunity keyword signal detection, confidence score (heuristic only), excerpt and source link.
 - Structured JSON and Markdown reports, plus CSV export.
 - Keeps previous snapshot on failed fetch.
-- Seven automated unit tests.
+- Twenty-two automated unit tests (mocked API tests do not consume credits).
 - GitHub Actions CI workflow for Python tests.
 - No account login, secret collection, automatic application submission, or payment.
 
@@ -58,9 +58,11 @@ The first scan creates a baseline; later scans detect changes. `sources.json` in
 - `scout.py` — scanner + local HTTP server
 - `tinyfish_agent.py` — optional live TinyAgent API connector
 - `tinyfish_client.py` — TinySearch, TinyFetch, and opt-in TinyMonitor REST client
+- `live_scout.py` — end-to-end TinySearch → TinyFetch opportunity discovery command
 - `TINYFISH_API_INTEGRATION.md` — setup, cost boundaries, and API usage
 - `test_tinyfish_agent.py` — mocked TinyAgent API tests
 - `test_tinyfish_client.py` — mocked Search, Fetch, and Monitor API tests
+- `test_live_scout.py` — mocked end-to-end workflow tests
 - `TINYFISH_AGENT_INTEGRATION.md` — API setup and key safety
 - `SUBMISSION_READINESS.md` — transparent official submission checklist
 - `dashboard.html` — responsive UI
@@ -71,7 +73,7 @@ The first scan creates a baseline; later scans detect changes. `sources.json` in
 - `test_scout.py` — offline unit tests
 - `.github/workflows/test.yml` — automated test workflow
 
-## Optional live TinyFish Agent
+## Optional live TinyFish integration
 
 The repository includes `tinyfish_agent.py`, an optional connector to the official TinyAgent synchronous automation API. It reads `TINYFISH_API_KEY` from the local environment and sends a URL plus a natural-language browser goal. It does not store or print the key. Live runs may incur wallet charges; mocked unit tests do not.
 
