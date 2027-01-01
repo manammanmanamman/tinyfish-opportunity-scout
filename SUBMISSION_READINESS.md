@@ -1,23 +1,44 @@
 # Submission readiness (rolling checklist)
 
-Updated 2026-12-31. This is a preparation log, not an official submission receipt.
+Updated 2027-01-01. Preparation record only; not an official submission receipt.
 
-- [x] Public GitHub repository and bilingual local MVP exist.
-- [x] Seven original offline scanner tests and GitHub Actions workflow exist.
-- [x] Latest Actions run for commit `74a0d14d40c984204936aa1fb6fc10de1a17418d` succeeded.
-- [x] Optional TinyFish TinyAgent API connector added (`tinyfish_agent.py`).
-- [x] Connector unit tests use mocked HTTP; no credits spent in tests.
-- [x] API key is read from environment; no secret hardcoded or committed.
-- [ ] Run full test suite on current HEAD and confirm green CI.
-- [ ] Add a valid TinyFish API key to the local environment and complete a real live run.
-- [ ] Capture honest evidence of the live run (result and run metadata; redact secrets).
-- [ ] Verify a currently open bounty and its precise criteria in the user's signed-in TinyBounties account.
-- [ ] Confirm bounty submission window/eligibility; previously noted Nov 17 deadline may be expired or refer to an older listing.
-- [ ] Prepare final demo video/screenshots and README usage walkthrough.
-- [ ] User reviews final submission text and confirms before official submit.
-- [ ] Post project on LinkedIn tagging TinyFish and share in Discord `#showcase` if still required by current rules.
-- [ ] Submit through official TinyBounties flow and save the platform receipt.
+## Project and engineering
+
+- [x] Existing public repository preserved; work remains independent from WorkTime Manager.
+- [x] Existing bilingual English/Persian RTL local dashboard and Python opportunity scanner preserved.
+- [x] Existing snapshots, change detection, heuristic opportunity signals, CSV/JSON/Markdown reports preserved.
+- [x] TinyAgent REST connector added with environment-only API key handling.
+- [x] TinySearch and TinyFetch REST client added.
+- [x] End-to-end TinySearch → TinyFetch workflow added in `live_scout.py`.
+- [x] TinyMonitor create/list/run/pause/resume API methods added; no scheduled Monitor was created.
+- [x] Mocked tests cover the original scanner, TinyAgent, Search, Fetch, Monitor, and orchestration.
+- [x] GitHub Actions passed all 22 tests on commit `57a13da17c7cc64c6b743e03ac21d658ec09192f`: https://github.com/manammanmanamman/tinyfish-opportunity-scout/actions/runs/53112044220
+- [x] Official TinyFish API request formats checked against current developer documentation.
+- [x] Official Student and Ambassador program pages checked on 2027-01-01.
+
+## Bounty eligibility and submission
+
+- [x] Current official program information confirms new bounties are published monthly and the board is shared by Student and Ambassador programs.
+- [x] Current official Student page says submissions are made through the TinyBounties dashboard and asks builders to post on LinkedIn and X.
+- [ ] Inspect the exact currently open bounty brief inside the signed-in TinyBounties account.
+- [ ] Confirm the account's current claim status, eligibility, deliverables, and any brief-specific social/community requirements.
+- [ ] Adapt Opportunity Scout to the exact active brief, not an expired historical brief.
+- [ ] Complete one real TinyFish-backed live run and capture redacted evidence.
+- [ ] Prepare and verify a working public demo/printable deliverable as required by the selected brief.
+- [ ] Publish the required LinkedIn and X posts; verify whether the current brief also requires Discord #showcase.
+- [ ] Review the final submission content with the project owner.
+- [ ] Submit through TinyBounties and save the official receipt.
+- [ ] Track approval and gift-card delivery separately.
+
+## Current blockers and truthful status
+
+- The previously recorded 17 November 2026 deadline is in the past; it must not be reused as the current deadline.
+- The public TinyBounties landing page redirects to a sign-in prompt and does not expose the active private brief.
+- Browser automation was blocked because the connected TinyFish wallet balance is USD -0.744. Current account wallet read on 2027-01-01 confirms this.
+- TinySearch and TinyFetch have a free Hobby allowance according to current TinyFish docs; account-specific allowance must still be verified by an actual API call. The public TinyFish search/fetch tools were usable for research in this session.
+- TinyAgent is metered at USD 0.016 per step and TinyMonitor at USD 0.005 per run for this account; paid runs are blocked at the current negative balance.
+- No live API-key-backed TinyAgent run, bounty claim, official submission, approval, or reward is confirmed.
 
 ## Explicit non-claims
 
-No live API run, bounty claim, official submission, approval, or reward is confirmed yet. The project remains separate from WorkTime Manager.
+CI success proves the 22 automated tests pass. Mocked tests do not prove live TinyFish integration, account eligibility, public demo deployment, bounty acceptance, submission, approval, or payout.
