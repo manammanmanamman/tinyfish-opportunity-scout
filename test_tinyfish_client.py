@@ -57,6 +57,10 @@ class TinyFishClientTests(unittest.TestCase):
         self.assertEqual(kwargs["json"]["schedule_cron"], "0 9 * * 1")
         self.assertEqual(result["monitor"]["id"], "m1")
 
+    def test_create_monitor_rejects_bad_cron(self):
+        with self.assertRaises(ValueError):
+            create_monitor("search", {"query": "bounties"}, "CRON_TZ= 0 9 * *")
+
     def test_run_monitor(self):
         session = mocked_session("post", self.response({"run": {"outcome": "baseline"}}))
         run_monitor("m1", api_key="test", session=session)
