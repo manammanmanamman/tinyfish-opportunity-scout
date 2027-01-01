@@ -71,3 +71,14 @@ The mocked CI tests validate request construction, parameter validation, and res
 - Agent: https://docs.tinyfish.ai/tinyagent/api/agent
 - Monitor: https://docs.tinyfish.ai/tinymonitor/api-reference
 - Authentication: https://docs.tinyfish.ai/authentication
+
+
+## End-to-end Search to Fetch workflow
+
+Run the included command to discover public opportunities and fetch the top source pages for review:
+
+```bash
+python live_scout.py "open student AI agent bounties" --limit 5 --domains tinyfish.ai,tinybounties.com
+```
+
+This makes one TinySearch request and up to five TinyFetch URL reads. It prints structured JSON containing the search results, fetched page content, and per-URL errors. It does not start a TinyAgent run, create a scheduled Monitor, claim a bounty, or submit anything. The `live_scout.py` and `test_live_scout.py` files are part of the repository.
