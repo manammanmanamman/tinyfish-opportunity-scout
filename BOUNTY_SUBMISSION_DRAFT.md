@@ -19,7 +19,7 @@ TinyFish Opportunity Scout is a bilingual (English/Persian RTL), mobile-friendly
 - Heuristic keyword signals and confidence score (not an AI verdict)
 - JSON, Markdown, and CSV output
 - API endpoints for status, results, scanning, and exports
-- Twenty-two automated tests and GitHub Actions CI
+- Twenty-three automated tests and GitHub Actions CI
 
 ## How to run
 Install Python 3.10+ and dependencies:
@@ -33,8 +33,8 @@ On Android, use Termux with Python and the same commands. See README.md for deta
 
 ## Verification
 
-A TinyFish Agent connector and mocked API tests have since been added. Latest successful CI run for the Search → Fetch workflow: https://github.com/manammanmanamman/tinyfish-opportunity-scout/actions/runs/53112044220. All 22 automated tests passed. This still does not prove a real API-key-backed TinyFish run. Current live browser inspection was blocked before start by the TinyFish wallet's negative balance.
-The verified GitHub Actions run for commit `57a13da17c7cc64c6b743e03ac21d658ec09192f` completed successfully and passed all 22 automated tests. This verifies the tested Python unit behavior only; it is not a live-site, Android-device, or bounty-acceptance test.
+A TinyFish Agent connector and mocked API tests have since been added. Latest successful CI run for the Search → Fetch workflow: https://github.com/manammanmanamman/tinyfish-opportunity-scout/actions/runs/53112152740. All 22 automated tests passed. This still does not prove a real API-key-backed TinyFish run. Current live browser inspection was blocked before start by the TinyFish wallet's negative balance.
+The verified GitHub Actions run for commit `fe5d0a7ba03bd170681b492c648e47c164192172` completed successfully and passed all 23 automated tests. This verifies the tested Python unit behavior only; it is not a live-site, Android-device, or bounty-acceptance test.
 
 ## Limitations and disclosure
 - Local MVP plus Search/Fetch/Agent/Monitor API adapters. Live API-key-backed execution remains unverified; no scheduled Monitor has been created.
