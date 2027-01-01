@@ -95,8 +95,13 @@ def create_monitor(monitor_type: str, config: dict, schedule_cron: str, *,
         raise ValueError("monitor_type must be fetch or search.")
     if not isinstance(config, dict) or not config:
         raise ValueError("Monitor config must be a non-empty object.")
-    if not schedule_cron or len(schedule_cron.split()) != 5 and not schedule_cron.startswith("CRON_TZ="):
-        raise ValueError("schedule_cron must be a five-field cron expression, optionally prefixed by CRON_TZ.")
+    cron_parts = (schedule_cron or "").strip().split()
+    if cron_parts and cron_parts[0].startswith("CRON_TZ="):
+        valid_cron = len(cron_parts) == 6 and bool(cron_parts[0][8:])
+    else:
+        valid_cron = len(cron_parts) == 5
+    if not valid_cron:
+        raise ValueError("schedule_cron must contain five cron fields, optionally after a CRON_TZ=IANA/Zone prefix.")
     payload = {"type": monitor_type, "config": config, "schedule_cron": schedule_cron}
     for key, value in (("name", name), ("purpose", purpose), ("webhook_url", webhook_url)):
         if value is not None:
